@@ -1,0 +1,41 @@
+/* ===== ALTER EGO · estilos comunes =====
+   Cada página es el frame de Figma (SVG exportado) dentro de un lienzo
+   que se escala a la ventana. Encima va la capa HTML: enlaces, campos y textos dinámicos. */
+@font-face{font-family:"Cinzel";src:url("../fonts/Cinzel.ttf") format("truetype");font-weight:400 900;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#050505;overflow:hidden;font-family:"Cinzel",serif}
+.marco{position:fixed;inset:0;overflow:hidden}
+.lienzo{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#050505;visibility:hidden}
+.lienzo.listo{visibility:visible}
+.lienzo>svg.diseno{position:absolute;left:0;top:0;display:block}
+.capa{position:absolute;inset:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* zonas clicables */
+.hot{position:absolute;display:block;cursor:pointer;border-radius:4px;transition:box-shadow .15s,background .15s}
+.hot:hover{background:rgba(236,209,11,.08);box-shadow:0 0 0 1.5px rgba(236,209,11,.55),0 0 14px rgba(236,209,11,.35)}
+.hot:focus-visible{outline:2px solid #ECD10B;outline-offset:2px}
+.hot.fav:hover{background:none;box-shadow:none}
+.cerrar-menu{position:absolute;left:0;top:110px;width:1200px;height:640px;cursor:default}
+/* favoritos */
+.insignia.cesta{background:#C8102E;border:1.5px solid #F6E27A;z-index:5}
+/* campos */
+.campo{position:absolute;background:transparent;border:0;outline:0;padding:0 4px;font:italic 600 19px "Cormorant Garamond",serif;color:#2A1606}
+.campo:focus{background:rgba(255,248,220,.18)}
+.p-login .campo{color:#F6E27A}
+.campo.sel{appearance:none;-webkit-appearance:none;cursor:pointer;color:transparent;font-size:18px}
+.campo.sel option{color:#2A1606;background:#F2E2B8}
+/* textos dinámicos */
+.dato{position:absolute;white-space:nowrap;pointer-events:none;line-height:1;transform-origin:0 0}
+/* insignias, marcas, avisos y ventanas */
+.insignia{position:absolute;min-width:22px;height:22px;border-radius:11px;background:#7A1218;color:#fff;font:700 12px/22px "Cinzel",serif;text-align:center;padding:0 6px;pointer-events:none;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.marca{position:absolute;pointer-events:none;border:2.5px solid #ECD10B;border-radius:5px;box-shadow:0 0 14px rgba(236,209,11,.7)}
+.tic{position:absolute;pointer-events:none;font:700 13px/1 "Cinzel",serif;color:#2A1606}
+.aviso{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:#0E0C08;border:1.5px solid #ECD10B;color:#F6E27A;padding:14px 26px;font:600 15px "Cinzel",serif;letter-spacing:.14em;z-index:99;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;white-space:nowrap}
+.aviso.ver{opacity:1}
+.modal-fondo{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:95;display:none;align-items:center;justify-content:center}
+.modal-fondo.abierto{display:flex}
+.modal{background:#F2E2B8;border:3px solid #2A1606;outline:1px solid #6B4A22;outline-offset:-8px;padding:36px 50px;text-align:center;color:#2A1606;max-width:640px}
+.modal h2{margin:0 0 12px;font:700 24px "Cinzel",serif;letter-spacing:.12em}
+.modal p{margin:6px 0;font:italic 700 21px "Cormorant Garamond",serif}
+.modal .codigo{font:700 32px "Cinzel",serif;letter-spacing:.2em;color:#7A1218;margin:14px 0 18px}
+.modal button{margin-top:14px;background:linear-gradient(#F6E27A,#C9A227);border:1px solid #F6E27A;padding:11px 30px;font:700 15px "Cinzel",serif;letter-spacing:.14em;cursor:pointer;color:#150F03}

@@ -1,0 +1,6 @@
+# En el repositorio solo va la web
+/*
+!/web/
+!/.gitignore
+!/index.html
+/web/fonts/CormorantGaramond-Italic.ttf
